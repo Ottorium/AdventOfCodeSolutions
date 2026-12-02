@@ -23,7 +23,7 @@ for line in lines[1:]:
         most_common2 = most_common
         most_common2_count = most_common_count
         most_common = item
-        most_common_count= count
+        most_common_count = count
     elif count < most_common2_count:
         most_common3 = most_common2
         most_common3_count = most_common2_count
@@ -32,11 +32,9 @@ for line in lines[1:]:
     elif count < most_common3_count:
         most_common3 = item
         most_common3_count = count
-    print(item, count)
 
     item = line
     count = 1
-    print(most_common, most_common2, most_common3)
 
 if count < most_common_count:
     most_common3 = most_common2
@@ -44,7 +42,7 @@ if count < most_common_count:
     most_common2 = most_common
     most_common2_count = most_common_count
     most_common = item
-    most_common_count= count
+    most_common_count = count
 elif count < most_common2_count:
     most_common3 = most_common2
     most_common3_count = most_common2_count
@@ -54,13 +52,9 @@ elif count < most_common3_count:
     most_common3 = item
     most_common3_count = count
 
-print(item, count)
-
 item = line
 count = 1
-print(most_common, most_common2, most_common3)
 
 ans = most_common3 * most_common2 * most_common
-print(lines)
-print(most_common, most_common2, most_common3, ans)
+print(ans)
 # submit(ans, day=1, year=2026)

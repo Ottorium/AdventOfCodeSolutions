@@ -2,28 +2,6 @@ from aocd import get_data, submit
 
 data = get_data(day=1, year=2026)
 
-data = """57
-57
-55
-57
-76
-78
-57
-45
-43
-78
-43
-76
-43
-78
-57
-45
-57
-76
-43
-43
-76"""
-
 lines = [int(l) for l in data.splitlines()]
 
 most_common = 0
@@ -45,7 +23,7 @@ for line in lines:
         most_common2 = most_common
         most_common2_count = most_common_count
         most_common = item
-        most_common_count= count
+        most_common_count = count
     elif count > most_common2_count:
         most_common3 = most_common2
         most_common3_count = most_common2_count
@@ -58,6 +36,5 @@ for line in lines:
     count = 0
 
 ans = most_common3 * most_common2 * most_common
-print(lines)
-print(most_common, most_common2, most_common3, ans)
+print(ans)
 # submit(ans, day=1, year=2026)

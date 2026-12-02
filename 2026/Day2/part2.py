@@ -12,30 +12,20 @@ ys = instructions.count("y")
 gs = instructions.count("g")
 bs = instructions.count("b")
 vs = instructions.count("v")
-instructions = os*"o"+ys* "y"+gs* "g"+bs* "b"+vs* "v" + "r" * rs
+instructions = os * "o" + ys * "y" + gs * "g" + bs * "b" + vs * "v" + "r" * rs
 instructions = list(reversed(instructions))
 
-print(instructions)
-
 for instruction in instructions:
-    i =  points.index(instruction)
+    i = points.index(instruction)
     c = points.index(current)
 
     if i == c:
         count += 6
-
-        continue
-
-    if i > c:
+    elif i > c:
         count += i - c
         current = instruction
-
     else:
-        count += (6-c)+i
+        count += (6 - c) + i
         current = instruction
-
-
-    print()
-
 print(count)
 # submit(ans, day=2, year=2026)
