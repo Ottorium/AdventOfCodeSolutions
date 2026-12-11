@@ -62,9 +62,10 @@ def range_more_or_equal_than(r, n):
 
 def merge_ranges(ranges):
     if not ranges: return ranges
-    new = list()
     skip_next = False
-    for r1, r2 in pairwise(ranges):
+    marked_for_deletion = []
+    for i in range(0, len(ranges) - 1):
+        r1, r2 = ranges[i], ranges[i + 1]
         if skip_next:
             skip_next = False
             continue
@@ -73,13 +74,15 @@ def merge_ranges(ranges):
         s2, e2 = r2
 
         if e1 >= s2 - 1:
-            new.append((min(s1, s2), max(e1, e2)))
+            ranges[i] = (min(s1, s2), max(e1, e2))
+            marked_for_deletion.append(i + 1)
             skip_next = True
             continue
-        new.append((s1, e1))
-    if not skip_next:
-        new.append(ranges[-1])
-    return new
+    pass
+    for k in marked_for_deletion:
+        del ranges[k]
+
+    return ranges
 
 
 def range_insert(ranges, to_insert):
