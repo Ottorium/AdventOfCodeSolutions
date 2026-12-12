@@ -1,3 +1,4 @@
+import heapq
 from collections import deque
 
 from aocd import get_data, submit
@@ -5,9 +6,9 @@ from aocd import get_data, submit
 
 def dijkstra(start, goals, walkable):
     seen = set()
-    q = deque([(start[0], start[1], 0)])
+    q = [(0, start[0], start[1])]
     while q:
-        cx, cy, c = q.pop()
+        c, cx, cy = heapq.heappop(q)
         seen.add((cx, cy))
 
         if (cx, cy) in goals:
@@ -17,7 +18,7 @@ def dijkstra(start, goals, walkable):
             nx, ny = cx + dx, cy + dy
             if (nx, ny) not in walkable: continue
             if (nx, ny) in seen: continue
-            q.append((nx, ny, c + 1))
+            heapq.heappush(q, (c + 1, nx, ny))
 
     return seen
 
